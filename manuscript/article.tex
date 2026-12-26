@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage{graphicx,booktabs,amsmath,placeins,needspace}
+\usepackage[font=small]{caption}
+\captionsetup[table]{position=top,skip=5pt}
+\usepackage[super,comma,sort&compress]{natbib}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.9}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+
+
+\usepackage{microtype}
+\raggedbottom
+\linespread{1.105}
+\renewcommand{\bibfont}{\linespread{1}\small\raggedright}
+\setlength{\bibsep}{2.4pt}
+\newcommand{\nextpage}{\clearpage}
+% pdftitle={Developmental redistribution of RNA dosage after maternal IG-TRE deletion at the mouse Dlk1--Dio3 domain}
+% pdfauthor={Robin Gounder and Samuel Schmidt}
+% pdfkeywords={genomic imprinting, Dlk1, Gtl2, IG-TRE, allelic expression, brain development, cell composition}
+\title{\vspace{-1.5em}Developmental redistribution of RNA dosage after maternal IG-TRE deletion at the mouse Dlk1--Dio3 domain}
+\author{Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small \textsuperscript{1}Vaionex Corporation}\\
+{\small \textsuperscript{2}Cornell University}\\
+{\small Correspondence: robin@vaionex.com}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+The maternal intergenic transcriptional regulatory element (IG-TRE) controls reciprocally imprinted genes at the mouse \emph{Dlk1--Dio3} domain. Its deletion has different effects in embryonic and adult brain. We asked how these effects combine when coding and noncoding RNAs are measured relative to one another. We reanalysed published expression and allelic measurements after maternal transmission of a 550-base-pair deletion. At embryonic day 15.5, \emph{Dlk1} expression was 2.31 times wild type and the geometric mean of \emph{Gtl2}, \emph{Rian} and \emph{Mirg} expression was 0.84 of wild type. At nine weeks the corresponding estimates were 1.19 and 0.44. The ratio of \emph{Dlk1} to this noncoding RNA index rose 2.75-fold and 2.71-fold, respectively. Their quotient was 1.01 (95\% bootstrap interval 0.56--1.80), leaving substantial uncertainty about age differences. Relative to the inferred maternal contribution to the index, maternal \emph{Dlk1} rose 7.08-fold and 6.49-fold, and paternal \emph{Dlk1} rose 2.41-fold and 2.44-fold. For a change in tissue composition alone to reproduce the observed arithmetic means with fixed expression profiles, the RNA contribution of the most enriched population would have to rise at least 8.06-fold and 7.23-fold relative to the most depleted population. These requirements depend on the allelic estimates. Higher embryonic \emph{Dlk1} and lower adult noncoding RNA can yield similar relative imbalances, even though the underlying cellular responses remain unresolved.
+\end{abstract}
+\noindent\textbf{Keywords}\quad genomic imprinting, Dlk1, Gtl2, IG-TRE, allelic expression, brain development, cell composition
+
+\section*{Introduction}
+At an imprinted locus, parental origin determines which copy of a gene contributes most of its RNA.\cite{r2,r3} A change in the fraction transcribed from the maternal chromosome can accompany an increase, a decrease or no change in paternal expression. A second ambiguity arises when neighbouring genes respond to the same regulatory lesion. Even a reproducible ratio between two RNAs can conceal different developmental responses.
+
+The mouse \emph{Dlk1--Dio3} domain offers a way to resolve these alternatives. Early genetic and epigenetic analyses placed the reciprocally expressed \emph{Dlk1} and \emph{Gtl2} genes in a shared regulatory domain on chromosome 12.\cite{r22,r24,r41,r12} The paternal chromosome preferentially expresses \emph{Dlk1}, \emph{Rtl1} and, in many contexts, \emph{Dio3}. The maternal chromosome produces a long transcriptional unit that includes \emph{Gtl2} (also called \emph{Meg3}), \emph{Rian} and \emph{Mirg}, together with a large microRNA cluster.\cite{r14,r15,r21,rreview} The homologous human region also contains tandemly repeated small nucleolar RNA genes.\cite{r13} The three noncoding assays sample different parts of this unit. Their shared regulation makes them useful for describing its response, although they cannot serve as independent biological replicates.
+
+The intergenic differentially methylated region (IG-DMR) has separable functions on the two chromosomes.\cite{r20,r28,r23} Its methylated CpG island (IG-CGI) and the adjacent transcriptional regulatory element (IG-TRE) contribute to paternal and maternal regulation, respectively. Repeat deletion and epigenome editing have localized functions within this interval.\cite{r29,r32,r36} The maintenance of parental methylation during development involves sequence-specific recognition by ZFP57 in mouse and a prominent role for ZNF445 in humans.\cite{r25,r26,r31,r7} On the maternal chromosome, enhancer activity, recruitment of ZFP281 and transcription of \emph{Meg3} connect the state of the regulatory region to downstream expression.\cite{r27,r35,rmeg}
+
+Ariella Weinberg-Shukron, Anne Ferguson-Smith and colleagues showed that deleting 550 base pairs of the maternal IG-TRE increases embryonic \emph{Dlk1} expression from both chromosomes. They also found reduced expression of maternal noncoding transcripts in adult brain and mapped binding of SOX2 and ZFP281 at the regulatory element.\cite{rmain} Their breeding experiments showed that a second deletion could restore viability while leaving several transcripts dysregulated. Earlier work from the same programme demonstrated rescue with a larger maternal deletion and inversion of the normal parental expression pattern.\cite{r30} In particular, Weinberg-Shukron et al. had already compared the \emph{Dlk1}/\emph{Gtl2} ratio with fetal weight.\cite{r30} A ratio can describe relative dosage even when the two genes differ in their imprinting response or are expressed in different cells. Both possibilities have experimental support at this locus.\cite{rearly,rtissue}
+
+These experiments raise a quantitative question. How much does the response of \emph{Dlk1} relative to the noncoding transcriptional unit change between embryonic and adult brain? We compared the published measurements on a common scale, separated total RNA from its inferred parental components and tested the result against transmission controls, liver samples and both rescue designs. We benchmarked the three-transcript index against the published two-gene ratio and asked what change in tissue composition could reproduce the observations if individual cell populations retained their expression profiles.
+
+\section*{Results}
+\subsection*{Different transcripts account for the brain response at the two ages}
+We analysed the published quantitative PCR measurements from embryonic day 15.5 (E15.5) and nine-week brain separately.\cite{rmain} For each animal we divided \emph{Dlk1} expression by the geometric mean of \emph{Gtl2}, \emph{Rian} and \emph{Mirg}. We call this denominator the noncoding RNA index. We compared the resulting ratios between deletion carriers and wild-type littermates at the same age. A value of one indicates equal geometric means in the two groups. Because each assay has its own calibration, the individual ratios have arbitrary units. The fold change within a panel cancels a constant calibration factor.
+
+In embryonic brain, the 11 carriers of the maternal deletion had 2.31 times the \emph{Dlk1} signal of the seven controls (95\% row-bootstrap interval 1.33--4.32). The index was 0.84 of control (0.43--1.66). At nine weeks, \emph{Dlk1} was 1.19 times the control value (0.90--1.59), whereas the index was 0.44 (0.33--0.58). The three noncoding transcripts each showed lower adult expression in carriers, with fold changes of 0.54, 0.34 and 0.47 in genomic order (Fig.~\ref{fig:balance}a). We used eight available adult control rows and 15 deletion rows. The source caption lists ten controls. We examine this discrepancy below.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/balance.pdf}
+\caption{\textbf{Contributions to relative brain RNA expression.} \textbf{a}, Carrier-to-control geometric folds with 95\% row-bootstrap intervals. The last row divides the first by the fifth. \textbf{b}, Individual ratios scaled to the wild-type (WT) geometric mean at each age. Short ticks show group geometric means. \textbf{c}, The two log$_2$ contributions sum to the change in log$_2$ ratio before rounding. Data from Weinberg-Shukron et al.\cite{rmain}}\label{fig:balance}
+\end{figure}
+
+The resulting increases in relative \emph{Dlk1} were 2.75-fold (1.78--4.14) at E15.5 and 2.71-fold (1.83--4.08) at nine weeks. The ratio was higher in the carrier in 71 of 77 possible carrier--control comparisons at E15.5 and 112 of 120 at nine weeks (Fig.~\ref{fig:balance}b). These comparisons describe overlap between the observed distributions. They reuse animals and do not increase the sample size.
+
+On a log$_2$ scale the embryonic change comprised 1.21 units from higher \emph{Dlk1} and 0.25 units from the lower index. In the adult the corresponding contributions were 0.25 and 1.19 units (Fig.~\ref{fig:balance}c). The ratio of the embryonic and adult effects on \emph{Dlk1} alone was 1.94 (1.04--3.85). For the noncoding index it was 1.91 (0.93--4.03). For relative \emph{Dlk1} it was 1.01 (0.56--1.80). This last interval is too wide to establish equivalence between ages.\cite{rnull}
+
+\subsection*{The direction of change persists across noncoding comparators}
+Each of the three noncoding transcripts gave the same direction of change when used alone (Table~\ref{tab:sens}). The largest contrast was against \emph{Rian} at both ages. Removing any one animal left the composite effect between 2.48 and 3.11 at E15.5 and between 2.41 and 2.97 at nine weeks. Analysing log ratios with unequal-variance intervals gave 1.68--4.51 and 1.71--4.30, respectively.
+
+\begin{table}[!htbp]
+\caption{\textbf{Sensitivity to the comparator and order of averaging.} Values are fold changes in carriers versus wild type. The first four rows use geometric means across animals. The last three change the averaging operation.}\label{tab:sens}
+\centering\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Comparison & E15.5 brain & Nine-week brain\\
+\midrule
+\emph{Dlk1} / \emph{Gtl2} & 2.24 & 2.22\\
+\emph{Dlk1} / \emph{Rian} & 3.43 & 3.53\\
+\emph{Dlk1} / \emph{Mirg} & 2.71 & 2.55\\
+\emph{Dlk1} / noncoding RNA index & 2.75 & 2.71\\
+\midrule
+Index calculated from arithmetic group means & 2.70 & 2.29\\
+Arithmetic mean of individual ratios & 2.78 & 2.76\\
+Median of individual ratios & 3.26 & 2.68\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The close numerical match weakened when we calculated arithmetic gene means before constructing the ratio. The direction of imbalance was more robust than its magnitude.
+
+\subsection*{How certain is the change in the larger contribution?}
+We subtracted the log$_2$ contribution of the inverse index from that of \emph{Dlk1}. A positive difference places more of the observed shift on the coding transcript. The estimate was $+0.96$ at E15.5 and $-0.93$ at nine weeks. The between-age difference was 1.89 log$_2$ units. The percentile bootstrap interval (0.14--3.76) excluded zero, whereas a Welch interval ($-0.22$ to 4.00) included it. This disagreement limits the evidence for an age interaction. The reversal describes the point estimates and requires confirmation in a second developmental series.
+
+\subsection*{Liver and paternal transmission provide distinct comparisons}
+The eight tissue, age and transmission panels contained 135 animal rows in total (Fig.~\ref{fig:controls}a and Supplementary Fig.~S1). In liver, the estimated response to maternal deletion was 1.61 (0.63--4.26) at E15.5 and 0.68 (0.33--1.42) at nine weeks. Both estimates were imprecise. The adult liver and hybrid brain experiments differ in genetic background, precluding an isolated estimate of a tissue effect.
+
+Following paternal transmission the brain estimates were 1.06 (0.85--1.31) at E15.5 and 0.79 (0.43--1.39) at nine weeks. Only three wild-type animals contributed to the embryonic paternal control. The maternal and paternal comparisons differ in cross direction at E15.5 and in breeding background at nine weeks. They provide tests of the generality of the pattern, with limited power to isolate parent of origin.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/controls.pdf}
+\caption{\textbf{Transmission controls and parental contributions.} \textbf{a}, Fold changes in \emph{Dlk1} relative to the RNA index, with row counts. \textbf{b}, Maternal transmission, 41 brain samples including controls. Logarithmic axes differ in range by age. Two adult points overlap at 20\% maternal signal. \textbf{c}, Ratios of arithmetic means of total and reconstructed parental signals. Bars in a and c give 95\% row-bootstrap intervals. Data from Weinberg-Shukron et al.\cite{rmain}}\label{fig:controls}
+\end{figure}
+
+\subsection*{A similar shift in maternal fraction accompanies different paternal responses}
+In embryonic brain the mean maternal fraction rose from 6.43\% to 18.00\%. At nine weeks it rose from 6.90\% to 16.35\% (Fig.~\ref{fig:controls}b). The difference between the two increases was 2.12 percentage points ($-2.64$ to 7.94). The fractions alone give no measure of the magnitude of the change in each allele's RNA contribution.
+
+We multiplied each animal's relative expression by its maternal fraction and by its complement. At E15.5 the reconstructed paternal signal increased 2.09-fold (1.22--3.59) and the maternal signal 6.62-fold (3.76--11.25). At nine weeks the paternal estimate was 1.03 (0.79--1.40) and the maternal estimate was 2.82 (2.11--3.88). The embryonic-to-adult ratio of paternal effects was 2.03 (1.09--3.71). These calculations quantify the previously reported embryonic response on the opposite chromosome.\cite{rmain} They depend on the expression and allelic assays sampling comparable molecules.
+
+Even if the two assays had been matched incorrectly within each genotype, every permutation of the observed measurements would place the paternal fold change between 1.94 and 2.18 at E15.5 and between 1.02 and 1.05 at nine weeks (Methods). These bounds hold the observed values fixed. Sampling variation and systematic assay error remain separate sources of uncertainty.
+
+\subsection*{Both parental signals rise relative to maternal noncoding RNA}
+We first checked whether the total and allelic \emph{Dlk1} measurements could be compared locally. The source primer sequences place both assays in the same 130-base segment of exon 5, with a strain variant immediately adjacent to the sequencing primer (Fig.~\ref{fig:parents}a). This supports local correspondence. Allele-dependent assay bias and differences among full-length transcripts remain possible.
+
+The source data also give parental fractions for all three noncoding RNAs. Restricting the index to their maternal contributions changed each parental fold estimate in the two brain panels by less than 1\% (Fig.~\ref{fig:parents}b,c). Relative to this maternal index, maternal \emph{Dlk1} increased 7.08-fold (4.10--12.05) at E15.5 and 6.49-fold (4.35--9.71) at nine weeks. Paternal \emph{Dlk1} increased 2.41-fold (1.57--3.61) and 2.44-fold (1.64--3.66). Thus the adult paternal signal can remain close to its wild-type level on the original scale and still rise substantially relative to the noncoding transcripts. These are geometric comparisons of ratios within animals. Figure~\ref{fig:controls}c instead compares arithmetic means without a noncoding denominator.
+
+In embryonic liver the corresponding maternal and paternal estimates were 1.62 and 1.60. Following paternal transmission in embryonic brain they were 1.06 and 1.06. Only the two maternal-deletion brain panels showed a large separation between these point estimates. The ratio of the two parental effects cancels the shared denominator and measures the change in maternal-to-paternal odds. Coexistence in a tissue sample does not establish that the RNAs arise in the same cell.
+
+The geometric estimates have an advantage when sample matching is uncertain. Reordering the block of allelic measurements within a genotype leaves every geometric fold unchanged. It can change the uncertainty. Combining the largest possible standard errors with conservative degrees of freedom gave lower limits of 3.14 and 3.27 for the maternal effect and 1.28 and 1.44 for the paternal effect at E15.5 and nine weeks, respectively (Methods).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/parental.pdf}
+\caption{\textbf{Parental signals relative to maternal noncoding RNA.} \textbf{a}, Primer positions from Supplementary Table 4\cite{rmain} mapped to mm10, one-based. Bases refer to the forward strand. \textbf{b}, Geometric fold changes in the ratio of each parental signal to the maternal index. \textbf{c}, Effect of replacing the total index with its maternal component, $100(F_{N/N^m}-1)$, identical for both parents. Bars in b and c show 95\% row-bootstrap intervals.}\label{fig:parents}
+\end{figure}
+
+
+\subsection*{How large a change in tissue composition could explain the observations?}
+The original study raised the possibility that neural cell populations differ in imprinting control.\cite{rmain} If the deletion changes the proportions of such populations, bulk RNA measurements can change even when no population changes its own expression profile.\cite{rbulk,rmusic} We asked how much the contributions of these populations would have to diverge to explain the observed group means.
+
+For this question we used arithmetic means because RNA from different sources adds on the original scale. For each population, consider its contribution to the sampled RNA pool in carriers divided by its contribution in controls. Define the spread as the largest of these weight ratios divided by the smallest. A spread of one means that relative weights are unchanged. A spread of eight means that the most enriched population gains eightfold relative to the most depleted population. It does not specify either population's absolute frequency.
+
+With fixed nonnegative expression profiles, every gene's fold change lies between the smallest and largest weight ratios, up to a common scale factor. Consequently, the largest expression fold change divided by the smallest gives a lower bound on the spread (Methods). Using the four total RNA measurements, the observed means required a spread of at least 2.895 at E15.5 and 2.959 at nine weeks. Separating the parental components of \emph{Dlk1} strengthened this constraint. The embryonic extremes were the reconstructed maternal signal and \emph{Gtl2} (6.62 versus 0.82), giving a spread of 8.06 using unrounded quantities. The adult extremes were maternal signal and \emph{Rian} (2.82 versus 0.39), giving 7.23 (Fig.~\ref{fig:mixture}a,b).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/mixture.pdf}
+\caption{\textbf{Constraints on tissue composition.} \textbf{a}, Brain expression folds. Bold values mark extremes after separating parental signals. \textbf{b}, Maximum divided by minimum fold using total \emph{Dlk1} (upper marker) or parental signals (lower marker) with the three noncoding RNAs. The last two rows show embryonic paternal transmission. \textbf{c}, Minimum final RNA weight of the enriched component in a hypothetical two-component mixture. Labels illustrate a 10\% starting weight. The diagonal marks no change.}\label{fig:mixture}
+\end{figure}
+
+A two-component model can attain these bounds exactly. If the increasing component contributed 10\% of control RNA, its required contribution would rise to at least 47.2\% at E15.5 and 44.5\% at nine weeks (Fig.~\ref{fig:mixture}c). A sufficiently rare component can instead change by a small number of percentage points. We give explicit nonnegative profiles reproducing all five group means at each age in the source data. The construction establishes that tissue composition remains a possible explanation and identifies the relative change that a direct measurement could test.
+
+\subsection*{A fixed contrast reduces sensitivity to selecting the extremes}
+The largest and smallest observed fold changes can be far apart by chance. We therefore also used the same comparison at each age, dividing the reconstructed maternal fold by the geometric mean of the three noncoding folds. This contrast cannot exceed the spread required by the model. In brain it was 7.53 (4.11--13.08) at E15.5 and 5.59 (3.83--8.54) at nine weeks. The corresponding estimates were 2.02 (1.09--3.87) in embryonic liver and 1.08 (0.79--1.44) in the embryonic brain paternal-transmission control.
+
+Removing a single animal left this contrast at or above 5.96 and 5.05 in embryonic and adult brain, respectively. Matching the two assays in the least favourable order within every group gave 5.91 and 4.92. A systematic bias restricted to carriers would matter more. Dividing their measured maternal-to-paternal odds by four, leaving controls unchanged, reduced the estimates to 2.24 and 1.60. The choice of fourfold error is a stress test. Its probability is unknown. All intervals here describe variation in the specified contrast, without assigning a confidence level to the selected maximum or to a population's actual weight.
+
+
+\subsection*{Viability rescue can coexist with a different brain RNA ratio}
+We next asked whether the same relative \emph{Dlk1} response occurred in the separate E15.5 rescue cross reported by Weinberg-Shukron et al.\cite{rmain} In that cross the isolated maternal deletion increased the ratio 1.50-fold (1.10--2.10), a smaller estimate than in the hybrid brain panel. The isolated paternal IG-CGI deletion reduced it to 0.029 of wild type (0.009--0.099). The double deletion restored the ratio part way, to 0.40 (0.24--0.66). All four groups were compared within that cross (Fig.~\ref{fig:rescue}a,b).
+
+The double deletion brought the geometric mean \emph{Dlk1} signal to 0.84 of control. \emph{Gtl2}, \emph{Rian} and \emph{Mirg} remained at 2.35, 1.67 and 2.31 times control, respectively. Thus recovery of \emph{Dlk1} toward its usual abundance and recovery of its expression relative to the noncoding unit were quantitatively distinct. The surviving animals in the published breeding experiment were separate from the embryos collected for RNA analysis. No survival outcome can be assigned to an individual expression row.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/rescue.pdf}
+\caption{\textbf{Relative expression in two rescue designs.} \textbf{a}, Individual brain ratios scaled to the wild-type geometric mean. Ticks show geometric means. CGI denotes paternal IG-CGI deletion, TRE maternal 550-bp IG-TRE deletion and Both the double deletion. \textbf{b}, Expression folds against five controls. Colour saturates at 0.25 and 4. \textbf{c}, Paternal and double deletions relative to controls in the full maternal IG-DMR\cite{r30} and smaller IG-TRE\cite{rmain} designs. Grey lines pair genotypes within a cross. Coloured bars give 95\% bootstrap intervals for E15.5 only.}\label{fig:rescue}
+\end{figure}
+\FloatBarrier
+
+The earlier rescue experiment paired a paternal IG-CGI deletion with a larger maternal IG-DMR deletion.\cite{r30} Using the deposited expression values, the corresponding ratios were 0.13 for paternal deletion alone and 0.99 for double deletion at E8.5. At E18.5 they were 0.09 and 1.35 (Fig.~\ref{fig:rescue}c). The earlier study therefore provides a second genetic example of movement toward wild type from the low paternal-deletion baseline. It cannot determine whether deletion size explains the different degrees of recovery. The studies differ in age, sampling and breeding design. Only the 2026 study supplies the two-age brain comparison.
+
+\subsection*{The three-transcript index closely tracks the published growth comparator}
+We returned to the E18.5 paternal IG-CGI deletion series in which the association between the \emph{Dlk1}/\emph{Gtl2} ratio and weight was first assessed in these embryos.\cite{r30} Across 15 embryos the published ratio and the ratio using all three noncoding RNAs gave nearly identical rankings (Spearman $\rho=0.989$). Their correlations with weight were 0.586 and 0.568, respectively, compared with 0.607 for \emph{Dlk1} alone. Using all three noncoding RNAs captures variation along the transcriptional unit. It offered no clear improvement in ranking these embryos by weight.
+
+The original investigators drew attention to the three embryos weighing more than 900~mg.\cite{r30} Omitting them reduced the two ratio correlations to 0.210 and 0.161. Of all 455 ways to omit three embryos, this particular omission gave the lowest correlation for each ratio (Supplementary Fig.~S2). It also narrows the weight range. We retained all 15 observations. This sensitivity describes the dependence on the upper end of the distribution and supplies no independent evidence for a growth threshold.
+
+\section*{Discussion}
+Two different patterns of expression produced similar estimates of relative RNA imbalance in brain. In the embryonic cohort, the larger estimated contribution came from increased \emph{Dlk1}. In adults, it came from lower expression across the noncoding unit. Weinberg-Shukron and colleagues had identified these developmental differences and proposed distinct regulatory activities of the IG-TRE.\cite{rmain} Our analysis quantifies their joint effect and shows how separating the parental signals changes the demands on a tissue-composition explanation.
+
+\subsection*{What is shared between ages?}
+All four embryonic brain fold changes were roughly twice their adult counterparts. The embryonic-to-adult ratios were 1.94 for \emph{Dlk1}, 1.92 for \emph{Gtl2}, 2.00 for \emph{Rian} and 1.83 for \emph{Mirg}. A common multiplicative change would cancel in every pairwise ratio. It could arise from coordinated transcription, a shared change in cell composition or normalization against reference genes whose expression differs across genotype and age. A biological precedent for coordinated expression comes from the dorsal telencephalon of \emph{Ngn2} knockout mice, where \emph{Dlk1}, \emph{Gtl2}, \emph{Rian}, \emph{Mirg} and \emph{Rtl1} all increased.\cite{rneural} That perturbation establishes neither proportional scaling nor a role for NGN2 in the IG-TRE response. We checked whether another coding gene showed the same scaling. The corresponding age contrast for \emph{Dio3} was 0.90 (0.20--4.56). Its imprecision prevents us from using it to distinguish a domain-wide scaling change from a more local response. The data leave open whether the two ages share a target ratio. The smaller effect in a separate embryonic cross also argues against using 2.7 as a general prediction.
+
+The allelic analysis clarifies why an apparently similar rise in maternal fraction is insufficient to identify the underlying response. Embryonic brain had a substantial reconstructed increase on the intact paternal chromosome. At nine weeks the paternal point estimate lay close to one. This comparison extends the embryonic dosage calculation in our companion study of \emph{Dlk1} splice-site pairing. Both analyses use the same embryonic source rows. Here we ask a different question about developmental changes across several transcripts and the tissue mixtures consistent with them. Genetic background itself influences maternal \emph{Dlk1} expression in mouse brain.\cite{rplastic} The transmission controls therefore need to be interpreted within their own crosses.
+
+\subsection*{Separating regulatory mechanisms from tissue composition}
+The three noncoding assays do not measure concentrations of individual mature regulatory RNAs. Processing of the maternal transcript produces multiple small RNAs, and their targets can lie on the opposite chromosome. A defined example is the interaction of miR-127 with \emph{Rtl1} during placental development.\cite{r43} Work on the miR-379/miR-544 cluster also implicates post-transcriptional regulation of DLK1 in a different setting.\cite{rmir} The relationship between noncoding RNA and target protein cannot be inferred by dividing their precursor transcript measurements.
+
+In neural cell models, \emph{Meg3} expression, local chromatin organization and replication timing depend on developmental context.\cite{rmeg,rrt} During neural differentiation in vitro, \emph{Meg3} expression protects against activation of maternal \emph{Dlk1} in cis.\cite{rcis} That mechanism could contribute to the maternal response, but cannot by itself account for an increase on the intact paternal chromosome. In the postnatal neural niche, stem cells and astrocytes differ in the forms of DLK1 they supply and in the regulation of imprinting.\cite{rniche} Biallelic expression in the adult hippocampal neurogenic niche also contrasts with imprinting in other brain regions.\cite{rhip} These observations make cell heterogeneity a particularly relevant alternative. The two-component construction in Fig.~\ref{fig:mixture} allows extreme specialization, including complete absence of a measured RNA in one component. Real cell populations may share more expression and require a larger change in weights. The model also allows an arbitrary common scaling factor. The data alone cannot identify a cell population or separate cellular abundance from changes in total RNA per cell.
+
+A direct test would measure allele-resolved RNA and cell composition in the same litters, with independent animals at each stage. Within each major neural lineage, counts should be summed per animal before comparing genotypes. Estimates of lineage abundance would need to account for RNA content and differential recovery.\cite{rmusic} If all measured weight ratios were confined to a narrower range than the RNA contrast allowed after uncertainty was propagated, stable within-lineage profiles would fail to explain the observations. Unmeasured rare populations, an expression change within a lineage or a measurement bias would remain possible. A multi-organ single-cell study of a different perturbation at this domain offers a useful comparison for such analyses.\cite{rsc}
+
+\subsection*{What the rescue experiment can establish}
+Altered \emph{Dlk1} dosage affects growth, adiposity, nutrient handling and maternal adaptation to pregnancy.\cite{r44,r45,rmet,rplac} Dosage defects elsewhere in the domain can affect development through different tissues. Human imprinting disorders at chromosome 14q32 illustrate the consequences of perturbing several genes together.\cite{r8,r10,r11} The mouse brain ratios reported here have no established clinical interpretation.
+
+The two rescue experiments constrain a simple model of the phenotype. Recovery of a wild-type brain ratio at E15.5 does not appear necessary for a genotype to produce surviving offspring. These data cannot establish that \emph{Dlk1} alone causes rescue. The measured RNAs cover only part of the domain, and the placenta was not assayed in the rescue expression panel. Placental \emph{Rtl1}, specifically raised in the source study,\cite{rmain} and soluble fetal DLK1 remain relevant to the interpretation of growth and viability.\cite{r43,rplac}
+
+Other genetic models separate perinatal survival from later outcomes. In a different double mutant, correction of \emph{Dlk1} and \emph{Rtl1} expression permitted survival around birth, yet most animals died subsequently with reduced maternal RNA expression.\cite{rrescue} Conversely, overexpression of microRNAs from the \emph{Gtl2--Rian} interval can compromise postnatal survival.\cite{rmicro} Other perturbations of maternal RNA expression at this domain damage the vasculature in fetal liver and placenta.\cite{rliver,rvessel} These tissues provide concrete alternatives to a brain-specific explanation of rescue. Together these observations limit what one embryonic brain ratio can establish about viability across tissues and ages.
+
+\subsection*{Scope of the inference}
+The reanalysis is exploratory. The relative expression pattern was identified in the same data used to estimate it. Animal rows are available, but litter identifiers are insufficient for a litter-level analysis. Neither age represents repeated measurement of the other cohort. The intervals may understate uncertainty if littermates resemble each other. We therefore give the observed points, row-level sensitivities and separate control panels. The strongest conclusion is that a comparable shift in relative RNA abundance can accompany markedly different changes in its components. Testing the cellular origin of that shift requires directly comparable samples.
+
+\section*{Methods}
+\subsection*{Study design and source records}
+We reanalysed the source workbooks of Weinberg-Shukron et al. (2026 and 2022).\cite{rmain,r30} All measurements and genetic interventions were made by the original investigators. Our study includes no new animal procedures. We retained the published group labels and analysed the maternal and paternal transmissions separately. The maternal-transmission brain comparisons used hybrid offspring from a C57BL/6 maternal line and a CAST/EiJ paternal line. At E15.5 the paternal transmission used the reciprocal cross. The nine-week paternal brain panel and the adult liver panels used the C57BL/6 breeding design in Supplementary Fig.~7 of the source article. We did not combine animals across crosses or assume that row numbers identify the same animal in different sheets.
+
+For the 2026 study we used sheets 6G,H and 5E,F for maternal transmission in brain and S8E,F and S7C,D for maternal transmission in liver. The corresponding paternal comparisons used 6I,J, S7B, S8G,H and the second block of S7C,D. We verified transcript names, group labels and positivity of all four expression values. The files distinguish animal rows from means, graph positions, summary statistics and allelic percentages. Counts in Fig.~\ref{fig:controls} are rows within panels. They should not be summed to infer a number of distinct mice across tissues.
+
+\subsection*{Adult control denominator}
+Figure 5 of the 2026 study gives ten wild-type and 15 mutant brains. The source workbook contains eight wild-type animal rows (Excel rows 4--11), followed by 15 mutant rows (12--26), and its summary gives eight controls. With those rows, two-sided equal-variance tests reproduced the values in the source Results to the reported rounding for the maternal fraction ($P=3.495\times10^{-10}$), \emph{Gtl2} ($P=0.000991$), \emph{Rian} ($P=1.32\times10^{-6}$) and \emph{Mirg} ($P=0.00168$). The \emph{Mirg} value rounds to 0.002 as in the source Results, whereas the figure caption gives 0.001.\cite{rmain} The workbook supports use of the available rows. It cannot explain the difference in denominators.
+
+We tested the sensitivity of the point estimate to adding two hypothetical controls. Let $w$ and $v$ be the geometric means of the individual ratios in the available controls and carriers, respectively. If the two added controls have geometric mean $h$, the new fold is $v/(w^8h^2)^{1/10}$. Setting both to the largest observed control ratio gives 2.39. Setting both to the largest ratio observed in either adult group gives 1.78. To bring the estimate to one would require $h$ to be 78.5 times the highest observed control. No values were imputed in the reported analyses.
+
+\subsection*{Relative RNA expression}
+The source study used relative quantitative PCR and allelic pyrosequencing.\cite{rmain} We used the deposited relative expression values. Relative quantification depends on assay efficiency and reference stability.\cite{rdelta,rqPCR,rmiqe} The article describes normalization to the geometric mean of \emph{Gapdh} and $\beta$-actin, whereas the workbook headers name GAPDH and Supplementary Table 4 lists primers for \emph{Gapdh} and \emph{B2m}.\cite{rmain} A primer list alone cannot identify the normalizer used for a particular sample. We did not have raw cycle thresholds to resolve the distinction. A common sample-specific divisor cancels in the within-row ratio, as shown below. It need not cancel in the separate transcript fold changes or in arithmetic means.
+
+Let $D_i,G_i,R_i,M_i$ denote the signals for \emph{Dlk1}, \emph{Gtl2}, \emph{Rian} and \emph{Mirg}. Define
+\[
+ N_i=(G_i R_i M_i)^{1/3},\qquad Q_i=D_i/N_i.
+\]
+We gave the three noncoding measurements equal weight on a log scale. Up to a constant multiplier, $\log Q_i$ is a compositional balance between one measurement and the other three.\cite{rgeo} Geometric averaging is common in qPCR normalization,\cite{rnormal} although the denominator here is itself a biological response. If every signal in a row is divided by $c_i>0$, then both $D_i$ and $N_i$ are divided by $c_i$ and $Q_i$ is unchanged. For any positive measurement $X$, let $F_X$ be the geometric mean in carriers divided by that in the matched wild-type panel. Then
+\[
+ \log_2 F_Q=\log_2 F_D-\tfrac13(\log_2 F_G+\log_2 F_R+\log_2 F_M).
+\]
+The three comparisons with individual noncoding genes are correlated. We preserved this dependence by resampling complete animal rows. We report the proportion of all carrier--control row pairs for which the carrier has greater $Q$ as a descriptive measure of separation.
+
+\subsection*{Reconstruction of allelic contributions}
+For each row with a measured maternal \emph{Dlk1} fraction $p_i$, the estimated maternal and paternal signals are $D_i p_i$ and $D_i(1-p_i)$. We checked that the two reported percentages sum to 100 within rounding tolerance. The mean of each product was calculated before dividing by the wild-type value. Algebraically their means sum to the mean total expression. Calibration differences between assays, unequal coverage of RNA species and allele-dependent amplification can violate the biological interpretation of the products.
+
+We matched the published \emph{Dlk1} primers\cite{rmain} on both strands of a local mm10 reference interval and checked the C57BL/6J and CAST/EiJ alleles against the Mouse Genomes Project variant panel.\cite{rmouse} Each primer matched once in the interval. The amplicon spans chromosome 12, positions 109460238--109460367. The reverse sequencing primer ends immediately beside position 109460327 (T/C). This check tests local alignment only.
+
+For the five panels with all four allelic assays (82 rows), let $p_{Xi}$ be the maternal fraction for transcript $X$ in row $i$. We set
+\[
+ N_i^m=N_i(p_{Gi}p_{Ri}p_{Mi})^{1/3},\quad
+ Q_i^m=D_i p_{Di}/N_i^m,\quad Q_i^p=D_i(1-p_{Di})/N_i^m.
+\]
+We calculated $F_{Q^m}$ and $F_{Q^p}$ and repeated both calculations with $N_i$ as denominator. Each change of denominator multiplies the fold by the same factor $F_{N/N^m}$. Some measured noncoding maternal fractions reach one, making the corresponding paternal residual zero. We did not construct ratios with these residuals as denominators.
+
+For either parent, the log ratio separates into $a_i=\log_2 Q_i$ and $b_i=\log_2(p_i N_i/N_i^m)$, with $p_i$ here denoting the fraction from that parent. Every pairing of the two blocks preserves the group mean of $a_i+b_i$. The variance of the sum is largest when the two blocks have identical rank order, since this maximizes the sum of their cross-products. We sorted each block within each genotype and calculated the maximum standard error of the difference of means. Multiplying it by the 97.5th percentile of Student's $t$ with the smaller group size minus one degrees of freedom gives a margin at least as large as any of the corresponding two-sided 95\% Welch margins. These limits describe sensitivity to pairing under the independent-row model. They do not address genotype mislabelling, litter effects or calibration error.
+
+For fixed marginal measurements, pairing the ordered expression values with the ordered fractions maximizes their scalar product. Reversing the second order minimizes it. This follows by swapping any inverted pair, which changes the sum by the product of the two differences. Dividing the smallest possible carrier mean by the largest control mean and reversing the extrema gives sharp matching bounds. To test differential allelic bias we replaced $p_i$ in carriers by $kp_i/(1-p_i+kp_i)$ for $k$ between 0.25 and 2 at the values in the source table. We also varied the calibration in both groups together. A further sensitivity analysis subtracted zero, two or four percentage points from the maternal fraction in both groups, truncating at zero before odds recalibration.
+
+\subsection*{A sharp bound for fixed expression profiles}
+We considered group means of signals on the original scale. For gene or allele $g$, let $x_{cg}\geq0$ be its contribution per unit of component $c$, assumed fixed within a comparison. Let $w_c$ and $v_c$ be the positive control and carrier weights, each summing to one across components. A factor $s>0$ permits a common change in measurement scale. Then
+\[
+ A_g=\sum_c w_c x_{cg},\qquad B_g=s\sum_c v_c x_{cg},\qquad
+ \frac{B_g}{A_g}=s\sum_c \frac{w_c x_{cg}}{A_g}\frac{v_c}{w_c}.
+\]
+For $A_g>0$, the last sum is a weighted average. Writing $f_g=B_g/A_g$ gives
+\[
+ \frac{\max_c(v_c/w_c)}{\min_c(v_c/w_c)}
+ \ \geq\ \frac{\max_g f_g}{\min_g f_g}.
+\]
+Taking logarithms gives the classical nonexpansion of Hilbert projective distance under a nonnegative linear map.\cite{rbirk} We use this result to constrain the RNA weights in each experimental panel. A component appearing or disappearing entirely has no finite two-sided weight ratio. In that case the inequality cannot constrain its relative shift. We allow the components to represent effective contributions to normalized tissue RNA. Interpreting them as cell fractions would require assumptions about RNA content, recovery and reference expression.
+
+To see that the bound is attainable, write $l=\min_g f_g$ and $h=\max_g f_g$. For $h>l>0$, let $z_g=(f_g-l)/(h-l)$. Two components with profiles $2A_g(1-z_g)$ and $2A_gz_g$ have mean $A_g$ at equal weights. Use carrier weights $l/(l+h)$ and $h/(l+h)$ with $s=(l+h)/2$ to recover $B_g$ exactly. The relative weight spread is $h/l$. Equal folds require only a change in scale. For two components with initial weight $a$ of the more enriched one, a spread of at least $K$ requires its final weight to be at least $Ka/(1-a+Ka)$. These statements concern group means. They impose no fit to within-group covariance or to every individual animal.
+
+We used \emph{Dlk1} and the three noncoding transcripts for the first bound. In the second, the reconstructed maternal and paternal means replace total \emph{Dlk1}. The fixed contrast uses the maternal fold divided by the geometric mean of the three noncoding folds. A geometric mean lies between the smallest and largest component folds, so this contrast cannot exceed the observed spread. We selected the comparison during exploration. We did not search over gene pairs within bootstrap samples for its interval.
+
+\subsection*{Rescue comparisons}
+For sheet 8H of the 2026 workbook we analysed five controls, four paternal IG-CGI deletions, seven maternal IG-TRE deletions and six double deletions. The two comparison panels in the 2022 workbook are Fig.4e and Extended Data Fig.5f. We calculated geometric means for each gene and genotype separately and then constructed $F_Q$. This calculation needs no alignment of animal identifiers across gene blocks. At E8.5 the sheet lists the same triplet of wild-type values (1, 1.1 and 0.9) for each gene. We used the values as supplied and did not infer between-animal variance from them. At E18.5 we used six wild-type, three paternal-deletion and eight double-deletion entries per gene. The earlier panels serve as descriptive genetic comparisons only.
+
+For the weight comparison we used rows 17--31 of the 2022 Fig.2c,d,e,f sheet. We reproduced the deposited \emph{Dlk1}/\emph{Gtl2} ratios and the Pearson correlation with weight (0.748). The workbook rank correlation (0.564) is reproduced when ranking across rows 17--33, including two biallelic deletions, and correlating ranks only in rows 17--31. We ranked within the 15 paternal deletions for all three measures (0.586 for the two-gene ratio) and recomputed ranks after every three-row omission. This exhaustive influence check is descriptive. The overlapping subsets do not constitute independent tests.
+
+\subsection*{Uncertainty and computational checks}
+We sampled complete rows with replacement within each genotype and panel 50,000 times, preserving all assays within a row. Intervals use the 2.5th and 97.5th percentiles. In small samples the coverage of percentile intervals can fall below the nominal level.\cite{rbootstrap} Ratios between ages use independent resamples. For the primary log-ratio analysis we also computed Welch intervals, then exponentiated their limits.\cite{rwelch} We omitted each individual once for influence analysis. For the contribution comparison the statistic is $\log_2 F_D-(-\log_2 F_N)=\log_2(F_D F_N)$. We calculated it from $\log_2(D_iN_i)$ to retain within-row covariance. For the between-age contrast we summed the four group mean variances $v_j=s_j^2/n_j$ and used $(\sum v_j)^2/\sum[v_j^2/(n_j-1)]$ degrees of freedom. This statistic is sensitive to normalization, unlike the log ratio.
+
+These exploratory intervals are unadjusted for multiplicity and assume independent rows. The absence of litter identifiers prevents adjustment for shared litter effects.\cite{rlitter} The primary panel calculations used seed 5502026, the allelic and rescue calculations 20261212, the fixed mixture contrast 55019 and the four-transcript parental comparisons 55091. We checked reconstructed means against the input means and verified the row calculations directly from the two workbooks.
+
+\section*{Data and code availability}
+The two workbooks accompany the original articles, DOI 10.1038/s41467-026-77129-4 and DOI 10.1038/s41467-022-32144-z.\cite{rmain,r30} The following GitHub revision contains the unchanged workbooks, checksums, analysis scripts, figures and audit tables. We generated the figures and derived tables from the published measurements.\par\nobreak\smallskip\noindent\mbox{\fontsize{8.8}{10.5}\selectfont https://github.com/Kohze/dlk1-domain-dosage/tree/4f027e1dc1318d4e007fb6903319a3ec8a5ac73e/research}\par
+
+\section*{Acknowledgements}
+We thank Ariella Weinberg-Shukron, Anne Ferguson-Smith and their collaborators for making the experimental measurements available.
+
+\section*{AI assistance}
+OpenAI Codex assisted with study design, analysis, code, literature review, interpretation, figures and drafting.
+
+\clearpage
+\section*{Supplementary information}
+\begin{center}
+\includegraphics[width=\linewidth]{figures/animals.pdf}
+\end{center}
+\noindent\textbf{Supplementary Figure S1. Individual measurements underlying the eight transmission comparisons.} Each point represents one of 135 tissue-specific source rows from Weinberg-Shukron et al.\cite{rmain} The ratio in each animal is divided by the wild-type geometric mean for its own comparison. The upper row within each comparison shows wild type and the lower row shows carriers. Short vertical marks between them show geometric means. Vertical displacement within each group separates nearby observations. The same animal may contribute more than one tissue. The extreme liver values are retained. The axis is logarithmic.
+
+\clearpage
+\begin{center}
+\includegraphics[width=\linewidth]{figures/growth.pdf}
+\end{center}
+\noindent\textbf{Supplementary Figure S2. Influence of the three heaviest embryos on the growth comparison.} \textbf{a}, E18.5 paternal IG-CGI deletion embryos from Weinberg-Shukron et al.\cite{r30} The same 15 embryos appear in both panels. Orange squares denote the three embryos above 900~mg discussed in that study. The dashed line marks this descriptive cut-off. \textbf{b}, Each histogram shows Spearman correlations with weight for all 455 subsets of 12 embryos. Bin widths and count scales are shared across rows. Blue circles give the correlations for all 15 embryos. Orange squares and the last column give the result after omitting the three heaviest embryos. Each subset contributes once to each histogram.
+
+\clearpage
+\renewcommand{\bibfont}{\linespread{1.055}\small\raggedright}
+\setlength{\bibsep}{2.3pt}
+\interlinepenalty=10000
+\input{references.tex}
+\end{document}
